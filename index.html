@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>구인서 | 식음서비스 부점장 포트폴리오</title>
+<style>
+
+/* ─────────────────────────────────────────
+   인쇄 / PDF 전용 — 배경색 강제 유지
+───────────────────────────────────────── */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+  nav { display: none; }
+  section { padding: 48px 0; }
+  .hero { padding: 48px 0 40px; }
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Apple SD Gothic Neo", "맑은 고딕", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  background: #faf7f2;
+  color: #1e1e1e;
+  line-height: 1.7;
+}
+
+/* 모든 콘텐츠는 처음부터 보임 — 투명도 0 절대 사용 안 함 */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0d1f35; }
+::-webkit-scrollbar-thumb { background: #c8a84b; border-radius: 3px; }
+
+/* ─────────────────────────────────────────
+   공통 레이아웃
+───────────────────────────────────────── */
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 44px;
+}
+
+@media (max-width: 700px) {
+  .wrap { padding: 0 18px; }
+}
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  background: #0d1f35;
+  padding: 80px 0 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-deco {
+  position: absolute;
+  top: 0; right: 0;
+  width: 40%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(200,168,75,.07) 0, rgba(200,168,75,.07) 1px,
+    transparent 1px, transparent 36px
+  );
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(200,168,75,.15);
+  border: 1px solid rgba(200,168,75,.5);
+  color: #e8c96d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 7px 18px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+
+.hero-name {
+  font-size: clamp(54px, 9vw, 92px);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -3px;
+  line-height: 1.0;
+  margin-bottom: 6px;
+}
+.hero-name .gold { color: #c8a84b; }
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  color: rgba(255,255,255,.45);
+  margin-bottom: 32px;
+}
+
+.hero-desc {
+  max-width: 520px;
+  font-size: 14.5px;
+  color: rgba(255,255,255,.7);
+  line-height: 2.0;
+  font-weight: 300;
+  border-left: 2px solid #c8a84b;
+  padding-left: 18px;
+  margin-bottom: 48px;
+}
+
+.hero-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 52px;
+}
+.hc {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: rgba(255,255,255,.65);
+  font-size: 13.5px;
+}
+.hc-i {
+  width: 32px; height: 32px;
+  border: 1px solid rgba(200,168,75,.4);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: #c8a84b;
+  flex-shrink: 0;
+}
+
+/* 통계 */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(200,168,75,.2);
+  padding-top: 40px;
+  gap: 0;
+}
+.st {
+  flex: 1;
+  min-width: 120px;
+  padding: 0 32px;
+  border-right: 1px solid rgba(200,168,75,.15);
+}
+.st:first-child { padding-left: 0; }
+.st:last-child  { border-right: none; }
+.st-n {
+  font-size: 42px;
+  font-weight: 900;
+  color: #c8a84b;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.st-n sup { font-size: 20px; }
+.st-l { font-size: 11px; color: rgba(255,255,255,.38); letter-spacing: 1px; }
+
+@media (max-width: 700px) {
+  .hero-stats { flex-direction: column; gap: 20px; }
+  .st { border-right: none; padding: 0 0 20px; border-bottom: 1px solid rgba(200,168,75,.12); }
+  .st:last-child { border-bottom: none; padding-bottom: 0; }
+}
+
+/* ─────────────────────────────────────────
+   네비게이션
+───────────────────────────────────────── */
+nav {
+  background: #112237;
+  border-bottom: 1px solid rgba(200,168,75,.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-in {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 44px;
+  display: flex;
+  overflow-x: auto;
+}
+nav a {
+  display: block;
+  padding: 15px 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,.42);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+  white-space: nowrap;
+}
+nav a:hover { color: #c8a84b; border-bottom-color: #c8a84b; }
+
+/* ─────────────────────────────────────────
+   섹션 공통
+───────────────────────────────────────── */
+section { padding: 88px 0; }
+section.alt  { background: #f2ece0; }
+section.dark { background: #0d1f35; }
+
+.sec-eye {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #c8a84b;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.sec-title {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 900;
+  color: #0d1f35;
+  line-height: 1.2;
+}
+.sec-title.light { color: #ffffff; }
+.sec-bar {
+  width: 42px; height: 2px;
+  background: linear-gradient(to right, #c8a84b, transparent);
+  margin: 12px 0 52px;
+}
+
+/* ─────────────────────────────────────────
+   지원 이유
+───────────────────────────────────────── */
+.apply-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+@media (max-width: 700px) { .apply-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+.apply-quote {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+.apply-quote .gold { color: #c8a84b; font-style: normal; }
+
+.apply-txt {
+  font-size: 14.5px;
+  color: rgba(255,255,255,.68);
+  line-height: 2.0;
+  font-weight: 300;
+}
+.apply-txt p { margin-bottom: 16px; }
+.apply-txt p:last-child { margin-bottom: 0; }
+
+.rcards { display: flex; flex-direction: column; gap: 14px; }
+.rc {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(200,168,75,.2);
+  border-radius: 4px;
+  padding: 20px 24px;
+}
+.rc-num  { font-size: 10px; letter-spacing: 3px; color: #c8a84b; display: block; margin-bottom: 7px; }
+.rc-ttl  { font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 6px; }
+.rc-body { font-size: 12.5px; color: rgba(255,255,255,.52); line-height: 1.8; }
+
+/* ─────────────────────────────────────────
+   경력 타임라인
+───────────────────────────────────────── */
+.timeline { position: relative; padding-left: 34px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 10px; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, #c8a84b, transparent);
+}
+.ti { position: relative; margin-bottom: 56px; }
+.ti:last-child { margin-bottom: 0; }
+.ti-dot {
+  position: absolute;
+  left: -40px; top: 6px;
+  width: 13px; height: 13px;
+  background: #c8a84b;
+  border-radius: 50%;
+  border: 2px solid #faf7f2;
+  box-shadow: 0 0 0 3px rgba(200,168,75,.3);
+}
+.ti-period {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c8a84b;
+  display: block;
+  margin-bottom: 4px;
+}
+.ti-dur {
+  display: inline-block;
+  background: #0d1f35;
+  color: #e8c96d;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+.ti-co {
+  font-size: 22px;
+  font-weight: 900;
+  color: #0d1f35;
+  margin-bottom: 3px;
+}
+.ti-role {
+  font-size: 13px;
+  color: #6b7280;
+  display: block;
+  margin-bottom: 18px;
+}
+.ti-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.tt {
+  background: #ffffff;
+  border: 1px solid #e2dbd0;
+  border-left: 3px solid #c8a84b;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  border-radius: 0 4px 4px 0;
+  line-height: 1.6;
+  transition: transform .2s, border-left-color .2s;
+}
+.tt:hover { transform: translateX(3px); border-left-color: #0d1f35; }
+
+/* ─────────────────────────────────────────
+   역량 & 자격
+───────────────────────────────────────── */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.sk {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(200,168,75,.16);
+  border-radius: 4px;
+  padding: 28px;
+  transition: border-color .2s, transform .2s;
+}
+.sk:hover { border-color: rgba(200,168,75,.45); transform: translateY(-4px); }
+.sk-ico  { font-size: 26px; margin-bottom: 13px; display: block; }
+.sk-name { font-size: 15px; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+.sk-desc { font-size: 12.5px; color: rgba(255,255,255,.5); line-height: 1.75; }
+.cert {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(200,168,75,.15);
+  border: 1px solid rgba(200,168,75,.35);
+  color: #e8c96d;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 2px;
+  margin-top: 10px;
+  margin-right: 6px;
+}
+
+/* ─────────────────────────────────────────
+   요건 충족
+───────────────────────────────────────── */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+@media (max-width: 700px) { .match-grid { grid-template-columns: 1fr; } }
+
+.m-col-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #d8d1c5;
+  margin-bottom: 16px;
+}
+.mi {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 0;
+  border-bottom: 1px solid #ede8de;
+}
+.mi:last-child { border-bottom: none; }
+.mi-ck {
+  width: 22px; height: 22px;
+  background: #0d1f35;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: #c8a84b;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.mi-txt { font-size: 13.5px; line-height: 1.65; }
+.mi-txt strong { color: #0d1f35; font-weight: 700; }
+.mi-note { font-size: 12px; color: #9ca3af; display: block; margin-top: 2px; }
+
+/* ─────────────────────────────────────────
+   자기소개서
+───────────────────────────────────────── */
+.intro-wrap {
+  border: 1px solid #e2dbd0;
+  border-top: 4px solid #c8a84b;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.07);
+  overflow: hidden;
+}
+
+/* 상단 타이틀 */
+.intro-hd {
+  background: #0d1f35;
+  padding: 40px 52px;
+}
+.intro-main-ttl {
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  font-style: italic;
+  color: #ffffff;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+.intro-main-ttl .gold { color: #c8a84b; font-style: normal; }
+.intro-meta { font-size: 12px; color: rgba(255,255,255,.35); letter-spacing: 2px; }
+
+/* 본문 블록 */
+.intro-block {
+  padding: 40px 52px;
+  border-bottom: 1px solid #f0ebe0;
+  background: #ffffff;
+}
+.intro-block:last-of-type { border-bottom: none; }
+
+.intro-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: #c8a84b;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.intro-label::after {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: rgba(200,168,75,.5);
+}
+
+.intro-block p {
+  font-size: 15px;
+  line-height: 2.2;
+  color: #2d2d2d;
+  margin-bottom: 16px;
+}
+.intro-block p:last-child { margin-bottom: 0; }
+.intro-block strong { color: #0d1f35; font-weight: 700; }
+
+/* 인용 강조박스 */
+.intro-quote {
+  background: linear-gradient(135deg, #fdf9f0, #fffbf2);
+  border-left: 4px solid #c8a84b;
+  border-radius: 0 8px 8px 0;
+  padding: 22px 28px;
+  margin: 20px 0;
+}
+.intro-quote p {
+  font-style: italic;
+  color: #3a3020;
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 2.1;
+}
+.intro-quote strong { font-style: normal; color: #0d1f35; }
+
+/* 키워드 태그 */
+.tags { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0; }
+.tag {
+  background: #0d1f35;
+  color: #e8c96d;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  padding: 7px 15px;
+  border-radius: 2px;
+}
+
+/* 경력 미니 카드 */
+.intro-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+}
+@media (max-width: 600px) { .intro-cards { grid-template-columns: 1fr; } }
+.icard {
+  background: #faf7f2;
+  border: 1px solid #e2dbd0;
+  border-radius: 6px;
+  padding: 18px 20px;
+}
+.icard-top  { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; color: #c8a84b; margin-bottom: 6px; display: block; }
+.icard-ttl  { font-size: 14px; font-weight: 700; color: #0d1f35; margin-bottom: 5px; }
+.icard-body { font-size: 12.5px; color: #6b7280; line-height: 1.7; }
+
+/* 마무리 클로징 */
+.intro-closing {
+  background: #0d1f35;
+  padding: 36px 52px;
+}
+.intro-closing p {
+  font-size: 15px;
+  line-height: 2.2;
+  color: rgba(255,255,255,.75);
+  margin-bottom: 14px;
+}
+.intro-closing p:last-child { margin-bottom: 0; }
+.intro-closing strong { color: #e8c96d; }
+
+@media (max-width: 700px) {
+  .intro-hd, .intro-block, .intro-closing { padding: 28px 20px; }
+}
+
+/* ─────────────────────────────────────────
+   학력
+───────────────────────────────────────── */
+.edu-item {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 26px 30px;
+  background: #ffffff;
+  border: 1px solid #e2dbd0;
+  border-radius: 6px;
+}
+.edu-yr   { font-size: 22px; font-weight: 900; color: #c8a84b; min-width: 68px; }
+.edu-name { font-size: 16px; font-weight: 700; color: #0d1f35; }
+.edu-sub  { font-size: 13px; color: #9ca3af; margin-top: 3px; }
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer {
+  background: #0d1f35;
+  padding: 56px 0;
+  text-align: center;
+}
+.ft-name   { font-size: 32px; font-weight: 900; color: #ffffff; margin-bottom: 8px; }
+.ft-target { font-size: 11.5px; letter-spacing: 3px; color: #c8a84b; margin-bottom: 28px; }
+.ft-contacts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+.ft-c { font-size: 13.5px; color: rgba(255,255,255,.52); display: flex; align-items: center; gap: 7px; }
+.ft-c span { color: #c8a84b; }
+.ft-note { font-size: 11px; color: rgba(255,255,255,.18); letter-spacing: 1px; }
+
+</style>
+</head>
+<body>
+
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-deco"></div>
+  <div class="wrap">
+
+    <div class="hero-badge">식음서비스 부점장 지원 포트폴리오</div>
+
+    <h1 class="hero-name">구<span class="gold">인서</span></h1>
+    <p class="hero-sub">F&amp;B 매장 운영 전문가</p>
+
+    <p class="hero-desc">
+      스타벅스·KFC·대형 카페 등 다양한 식음료 현장에서<br>
+      7년 이상 매장 운영과 인력 관리를 담당해온<br>
+      현장 중심의 서비스 전문가입니다.
+    </p>
+
+    <div class="hero-contacts">
+      <div class="hc"><div class="hc-i">📞</div>010-3215-1450</div>
+      <div class="hc"><div class="hc-i">✉</div><span>inkoo79&#64;gmail&#46;com</span></div>
+      <div class="hc"><div class="hc-i">📍</div>경기 동두천시 생연동 (포천 인근)</div>
+      <div class="hc"><div class="hc-i">🚗</div>1종·2종 보통 운전면허 보유</div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="st">
+        <div class="st-n">7<sup>+</sup></div>
+        <div class="st-l">식음료 업계 총 경력 (년)</div>
+      </div>
+      <div class="st">
+        <div class="st-n">3</div>
+        <div class="st-l">근무 브랜드 수</div>
+      </div>
+      <div class="st">
+        <div class="st-n">47</div>
+        <div class="st-l">나이 (1979년생)</div>
+      </div>
+      <div class="st">
+        <div class="st-n">2<sup>개</sup></div>
+        <div class="st-l">보유 운전면허</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     NAV
+════════════════════════════════════════ -->
+<nav>
+  <div class="nav-in">
+    <a href="#apply">지원 이유</a>
+    <a href="#career">경력 사항</a>
+    <a href="#skills">역량 &amp; 자격</a>
+    <a href="#match">요건 충족</a>
+    <a href="#intro">자기소개서</a>
+    <a href="#edu">학력</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════
+     지원 이유
+════════════════════════════════════════ -->
+<section class="dark" id="apply">
+  <div class="wrap">
+    <span class="sec-eye">Why I Apply</span>
+    <h2 class="sec-title light">이 회사에 지원한 이유</h2>
+    <div class="sec-bar"></div>
+
+    <div class="apply-grid">
+      <div>
+        <p class="apply-quote">
+          "닫힌 문을 제가<br>
+          <span class="gold">열어볼 수 있을까요?</span>"
+        </p>
+        <div class="apply-txt">
+          <p>저는 스타벅스, KFC, 대형 개인 카페 등 성격이 다른 식음료 브랜드에서 고객 응대, 매장 운영, 인력 관리를 두루 경험한 현장형 관리자입니다.</p>
+          <p>고객의 불만을 직접 듣고 해결하는 과정에서 경청·문제 해결·협업 역량을 키워왔으며, 고객 만족이 매장 이미지와 직결된다는 확신으로 항상 팀원들과 빠르게 소통하며 일해왔습니다.</p>
+          <p>베어크리크 GC라는 프리미엄 골프 클럽에서 저의 경험을 바탕으로 서비스 품질과 고객 만족도를 높이는 데 기여하고 싶습니다.</p>
+        </div>
+      </div>
+
+      <div class="rcards">
+        <div class="rc">
+          <span class="rc-num">REASON 01</span>
+          <div class="rc-ttl">포천 인근 거주 — 즉시 출근 가능</div>
+          <div class="rc-body">경기 동두천시 거주로 포천 클럽하우스까지 가까운 거리입니다. 1종·2종 보통 운전면허 보유로 업무용 차량 이용도 가능합니다.</div>
+        </div>
+        <div class="rc">
+          <span class="rc-num">REASON 02</span>
+          <div class="rc-ttl">7년 이상의 F&amp;B 매장 관리 실무 경험</div>
+          <div class="rc-body">스타벅스 매장관리자, 카페오름 매니저로 재고 관리, 발주, 직원 근태 관리, 정산 업무까지 매장 운영 전반을 담당했습니다.</div>
+        </div>
+        <div class="rc">
+          <span class="rc-num">REASON 03</span>
+          <div class="rc-ttl">1종·2종 보통 운전면허 모두 보유</div>
+          <div class="rc-body">1종 및 2종 보통 운전면허를 모두 보유하여 채용공고 우대 조건을 충족합니다. 출퇴근 및 업무용 차량 운전 모두 가능합니다.</div>
+        </div>
+        <div class="rc">
+          <span class="rc-num">REASON 04</span>
+          <div class="rc-ttl">높은 서비스 마인드와 현장 리더십</div>
+          <div class="rc-body">다양한 브랜드에서 고객 불만 해결과 팀 운영을 경험하며 리더십과 서비스 마인드를 자연스럽게 키워왔습니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     경력 사항
+════════════════════════════════════════ -->
+<section id="career">
+  <div class="wrap">
+    <span class="sec-eye">Work Experience</span>
+    <h2 class="sec-title">경력 사항</h2>
+    <div class="sec-bar"></div>
+
+    <div class="timeline">
+
+      <div class="ti">
+        <div class="ti-dot"></div>
+        <span class="ti-period">2021년 12월 — 2025년 05월</span>
+        <span class="ti-dur">3년 6개월</span>
+        <div class="ti-co">카페오름</div>
+        <span class="ti-role">매니저 · 바리스타 / 메뉴 개발</span>
+        <div class="ti-tasks">
+          <div class="tt">☕ 신메뉴 커피 개발 및 음료 품질 관리</div>
+          <div class="tt">📦 재고 관리 및 식자재 발주 업무</div>
+          <div class="tt">👥 직원 근태 관리 및 스케줄 운영</div>
+          <div class="tt">🏪 매장 전반 운영 및 환경 관리</div>
+          <div class="tt">💳 일일 정산 및 매출 관리</div>
+          <div class="tt">🎯 고객 응대 및 불만 사항 해결</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-dot"></div>
+        <span class="ti-period">2017년 06월 — 2020년 11월</span>
+        <span class="ti-dur">3년 6개월</span>
+        <div class="ti-co">스타벅스커피코리아</div>
+        <span class="ti-role">매장관리자</span>
+        <div class="ti-tasks">
+          <div class="tt">📦 재고 관리 및 식자재 발주</div>
+          <div class="tt">👥 직원 근태 관리 및 교육</div>
+          <div class="tt">🏪 매장 운영 및 고객 서비스 총괄</div>
+          <div class="tt">💳 일일 정산 및 매출 보고</div>
+          <div class="tt">🧹 위생·청결 기준 관리</div>
+          <div class="tt">📋 영업 준비 및 마감 업무</div>
+        </div>
+      </div>
+
+      <div class="ti">
+        <div class="ti-dot"></div>
+        <span class="ti-period">2017년 01월 — 2017년 02월</span>
+        <span class="ti-dur">2개월</span>
+        <div class="ti-co">케이에프씨코리아 (KFC)</div>
+        <span class="ti-role">부장 매니저 · 매장관리자</span>
+        <div class="ti-tasks">
+          <div class="tt">📦 재고 관리 및 식자재 발주</div>
+          <div class="tt">👥 직원 근태 관리</div>
+          <div class="tt">🏪 매장 운영 관리</div>
+          <div class="tt">💳 정산 업무</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     역량 & 자격
+════════════════════════════════════════ -->
+<section class="dark" id="skills">
+  <div class="wrap">
+    <span class="sec-eye">Skills &amp; Qualifications</span>
+    <h2 class="sec-title light">역량 &amp; 보유 자격</h2>
+    <div class="sec-bar"></div>
+
+    <div class="skill-grid">
+
+      <div class="sk">
+        <span class="sk-ico">☕</span>
+        <div class="sk-name">바리스타 경력</div>
+        <div class="sk-desc">바리스타 경력 보유. 음료 품질 관리 및 신메뉴 개발, 직원 음료 교육 수행 가능. 카페오름 재직 시 직접 메뉴 개발 담당.</div>
+      </div>
+
+      <div class="sk">
+        <span class="sk-ico">🚗</span>
+        <div class="sk-name">운전면허 (1종·2종 보통)</div>
+        <div class="sk-desc">1종 보통 및 2종 보통 운전면허 모두 보유. 채용공고 우대 조건 충족. 포천 클럽하우스 출퇴근 및 업무용 차량 운전 모두 가능.</div>
+        <span class="cert">✅ 1종 보통 운전면허</span>
+        <span class="cert">✅ 2종 보통 운전면허</span>
+      </div>
+
+      <div class="sk">
+        <span class="sk-ico">👥</span>
+        <div class="sk-name">인력 관리 &amp; 직원 교육</div>
+        <div class="sk-desc">스타벅스·카페오름에서 직원 근태 관리 및 스케줄 운영 경험 다수. 신규 직원 교육, 업무 분장, 팀 분위기 조성을 직접 담당.</div>
+      </div>
+
+      <div class="sk">
+        <span class="sk-ico">📊</span>
+        <div class="sk-name">매장 운영 &amp; 정산</div>
+        <div class="sk-desc">일일 정산, 매출 관리, 재고 조사, 발주 업무를 7년 이상 수행. 영업 준비부터 마감까지 매장 운영 전반 경험 보유.</div>
+      </div>
+
+      <div class="sk">
+        <span class="sk-ico">💬</span>
+        <div class="sk-name">고객 서비스 &amp; 불만 처리</div>
+        <div class="sk-desc">고객 불만을 직접 듣고 해결하는 경청·문제 해결·협업 능력. 편안한 매장 환경 조성 및 고객 만족도 관리.</div>
+      </div>
+
+      <div class="sk">
+        <span class="sk-ico">🧹</span>
+        <div class="sk-name">위생·청결 관리</div>
+        <div class="sk-desc">식품 위생 기준에 맞는 매장 청결 관리 경험. 스타벅스 브랜드 기준의 위생 점검 및 관리 절차 숙지.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     요건 충족 현황
+════════════════════════════════════════ -->
+<section class="alt" id="match">
+  <div class="wrap">
+    <span class="sec-eye">Job Requirements Match</span>
+    <h2 class="sec-title">채용공고 요건 충족 현황</h2>
+    <div class="sec-bar"></div>
+
+    <div class="match-grid">
+      <div>
+        <div class="m-col-title">📋 필수 요건</div>
+        <div class="mi">
+          <div class="mi-ck">✓</div>
+          <div class="mi-txt">
+            <strong>학력 무관</strong>
+            <span class="mi-note">도봉산업고등학교 졸업</span>
+          </div>
+        </div>
+        <div class="mi">
+          <div class="mi-ck">✓</div>
+          <div class="mi-txt">
+            <strong>식음료 경력 5년 이상</strong>
+            <span class="mi-note">스타벅스 3년 6개월 + 카페오름 3년 6개월 = 약 7년</span>
+          </div>
+        </div>
+        <div class="mi">
+          <div class="mi-ck">✓</div>
+          <div class="mi-txt">
+            <strong>높은 서비스 마인드</strong>
+            <span class="mi-note">다양한 브랜드에서 고객 응대·불만 해결 경험 다수</span>
+          </div>
+        </div>
+        <div class="mi">
+          <div class="mi-ck">✓</div>
+          <div class="mi-txt">
+            <strong>매장 운영 부총괄 역량</strong>
+            <span class="mi-note">인력 관리, 위생 관리, 영업 준비 및 마감 전 경험 보유</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="m-col-title">⭐ 우대 조건</div>
+        <div class="mi">
+          <div class="mi-ck">✓</div>
+          <div class="mi-txt">
+            <strong>포천 인근 거주자</strong>
+            <span class="mi-note">경기 동두천시 생연동 거주 — 포천 클럽하우스 근거리</span>
+          </div>
+        </div>
+        <div class="mi">
+          <div class="mi-ck">✓</div>
+          <div class="mi-txt">
+            <strong>운전 가능자</strong>
+            <span class="mi-note">1종 보통 및 2종 보통 운전면허 모두 보유</span>
+          </div>
+        </div>
+        <div class="mi">
+          <div class="mi-ck">✓</div>
+          <div class="mi-txt">
+            <strong>식음료 현장 실무 경험</strong>
+            <span class="mi-note">스타벅스 등 대형 브랜드 포함 7년 이상 실무</span>
+          </div>
+        </div>
+        <div class="mi">
+          <div class="mi-ck" style="background:#ede8de;color:#bbb;">△</div>
+          <div class="mi-txt">
+            <strong>관련 학과 전공 (관광·호텔)</strong>
+            <span class="mi-note">전공 미해당이나 7년 현장 실무 경험으로 충분히 보완</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     자기소개서
+════════════════════════════════════════ -->
+<section id="intro">
+  <div class="wrap">
+    <span class="sec-eye">Self Introduction</span>
+    <h2 class="sec-title">자기소개서</h2>
+    <div class="sec-bar"></div>
+
+    <div class="intro-wrap">
+
+      <!-- 타이틀 박스 -->
+      <div class="intro-hd">
+        <div class="intro-main-ttl">
+          닫힌 문을 제가 <span class="gold">열어볼 수 있을까요?</span>
+        </div>
+        <div class="intro-meta">구인서 · 베어크리크 GC 포천 식음서비스 부점장 지원</div>
+      </div>
+
+      <!-- 1. 지원 동기 -->
+      <div class="intro-block">
+        <span class="intro-label">지원 동기</span>
+        <p>안녕하세요. 베어크리크 GC 포천 식음서비스 부점장으로 지원한 <strong>구인서</strong>입니다.</p>
+        <p>저는 스타벅스커피코리아, KFC, 대형 개인 카페 등 성격이 전혀 다른 식음료 브랜드에서 <strong>총 7년 이상</strong>의 실무 경험을 쌓아왔습니다. 글로벌 브랜드의 체계적인 운영 방식부터 소규모 카페의 유연한 현장 대응 방식까지, 다양한 환경에서 일하며 어떤 상황에서도 흔들리지 않는 현장 감각을 갖출 수 있었습니다.</p>
+        <p>베어크리크 GC 포천의 식음서비스 부점장 채용 공고를 접하고, 지금까지 제가 쌓아온 경험과 역량을 <strong>프리미엄 골프 클럽이라는 새로운 무대</strong>에서 펼쳐보고 싶다는 마음으로 지원하게 되었습니다.</p>
+      </div>
+
+      <!-- 2. 경력 및 강점 -->
+      <div class="intro-block">
+        <span class="intro-label">경력 및 강점</span>
+        <p>스타벅스커피코리아에서 <strong>매장관리자</strong>로 약 3년 6개월 근무하며 재고 관리, 직원 근태 관리, 위생 관리, 일일 정산까지 매장 운영 전반을 책임졌습니다. 국내 최대 커피 브랜드의 엄격한 기준 아래 체계적인 서비스 운영 방식을 몸에 익혔습니다.</p>
+        <p>이후 카페오름에서 <strong>매니저 겸 메뉴 개발 담당</strong>으로 3년 6개월을 추가로 근무하며 신메뉴 커피 개발부터 직원 교육, 발주 업무까지 더 넓은 범위의 역할을 수행했습니다. 스타벅스에서는 경험하기 어려웠던 메뉴 기획과 소규모 매장 특유의 밀착형 고객 서비스를 이 시기에 깊이 경험할 수 있었습니다.</p>
+
+        <div class="intro-cards">
+          <div class="icard">
+            <span class="icard-top">스타벅스커피코리아</span>
+            <div class="icard-ttl">매장관리자 · 3년 6개월</div>
+            <div class="icard-body">체계적 운영 시스템, 위생 기준 관리, 직원 교육, 정산 실무</div>
+          </div>
+          <div class="icard">
+            <span class="icard-top">카페오름</span>
+            <div class="icard-ttl">매니저 / 메뉴개발 · 3년 6개월</div>
+            <div class="icard-body">신메뉴 개발, 밀착형 고객 서비스, 인력 운영, 매장 총괄</div>
+          </div>
+        </div>
+
+        <div class="intro-quote">
+          <p>두 곳 모두 규모와 브랜드 성격이 달랐기에, <strong>상황에 따라 유연하게 판단하고 대응하는 능력</strong>을 자연스럽게 기를 수 있었습니다. 어떤 환경에서도 빠르게 적응하고 팀을 이끌 수 있다는 것이 저의 가장 큰 강점이라고 생각합니다.</p>
+        </div>
+      </div>
+
+      <!-- 3. 서비스 철학 -->
+      <div class="intro-block">
+        <span class="intro-label">서비스 철학</span>
+
+        <div class="tags">
+          <span class="tag">경청 &amp; 공감</span>
+          <span class="tag">빠른 문제 해결</span>
+          <span class="tag">팀워크 &amp; 협력</span>
+          <span class="tag">고객 만족 최우선</span>
+          <span class="tag">현장 리더십</span>
+        </div>
+
+        <p>저는 <strong>고객 만족은 곧 매장의 이미지</strong>라고 확신합니다. 오랜 현장 경험을 통해 불만을 가진 고객일수록 제대로 응대받으면 가장 충성도 높은 단골이 된다는 것을 몸소 배웠습니다.</p>
+        <p>그래서 저는 항상 고객의 말을 끝까지 경청하고, 문제의 원인을 파악한 뒤 팀원들과 함께 빠르게 해결책을 찾아왔습니다. 이 과정에서 자연스럽게 <strong>경청 능력, 문제 해결 능력, 그리고 현장 리더십</strong>을 키울 수 있었습니다.</p>
+        <p>팀원 교육에도 많은 신경을 써왔습니다. 직원 개개인이 서비스의 중요성을 스스로 느낄 수 있도록 눈높이에 맞는 피드백과 격려를 아끼지 않았으며, 그 결과 팀 전체의 서비스 수준이 올라가는 경험을 여러 번 했습니다.</p>
+      </div>
+
+      <!-- 4. 입사 후 포부 -->
+      <div class="intro-block">
+        <span class="intro-label">입사 후 포부</span>
+        <p>베어크리크 GC는 단순한 식음 서비스를 넘어 <strong>골프장 클럽하우스의 품격과 고급스러움을 경험</strong>하게 해주는 곳이라고 생각합니다. 이런 공간에서 제가 쌓아온 현장 경험이 더욱 빛을 발할 수 있다고 확신합니다.</p>
+        <p>부점장으로서 저는 단순히 매장을 관리하는 것을 넘어, <strong>팀원들이 자부심을 갖고 일할 수 있는 환경을 만드는 리더</strong>가 되고자 합니다. 각 팀원의 강점을 파악하고 적재적소에 배치해 팀 전체의 서비스 역량을 한 단계 끌어올리겠습니다.</p>
+        <p>포천 인근에 거주하고 있으며 1종·2종 보통 운전면허를 모두 보유하고 있어, <strong>즉시 현장에 투입될 수 있는 준비가 완료되어 있습니다.</strong></p>
+      </div>
+
+      <!-- 클로징 -->
+      <div class="intro-closing">
+        <p>저의 7년 경험이 베어크리크 GC 포천의 식음서비스 품질을 높이는 데 분명히 도움이 될 것이라 확신합니다. 부족한 부분이 있다면 빠르게 배우고 채워나가겠습니다.</p>
+        <p>기회를 주신다면 면접에서 더욱 구체적으로 제 경험과 포부를 말씀드리겠습니다. 끝까지 읽어주셔서 <strong>감사합니다.</strong></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     학력
+════════════════════════════════════════ -->
+<section class="alt" id="edu">
+  <div class="wrap">
+    <span class="sec-eye">Education</span>
+    <h2 class="sec-title">학력</h2>
+    <div class="sec-bar"></div>
+
+    <div class="edu-item">
+      <div class="edu-yr">1997</div>
+      <div>
+        <div class="edu-name">도봉산업고등학교</div>
+        <div class="edu-sub">고등학교 졸업 (1997년)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="ft-name">구인서</div>
+    <div class="ft-target">베어크리크 GC 포천 식음서비스 부점장 지원</div>
+    <div class="ft-contacts">
+      <div class="ft-c"><span>📞</span>010-3215-1450</div>
+      <div class="ft-c"><span>✉</span><span>inkoo79&#64;gmail&#46;com</span></div>
+      <div class="ft-c"><span>📍</span>경기 동두천시 생연동</div>
+    </div>
+    <div class="ft-note">본 포트폴리오는 ㈜비전푸드 채용 지원을 위해 제작되었습니다.</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><scri
